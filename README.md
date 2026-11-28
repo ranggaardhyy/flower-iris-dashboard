@@ -22,7 +22,7 @@ Dari folder proyek, instal dependensi dan jalankan:
 .\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
 ```
 
-Versi Streamlit memakai simulasi yang sama. Setelah simulasi selesai, pilih putaran dan tahap interaksi untuk menyorot kueri atau balasan pada diagram. Hasil ditampilkan per putaran.
+[Buka Flower Dashboard di Streamlit Cloud](https://ranggaardhyy-flower-iris-dashboard-streamlit-app-vlvh7r.streamlit.app/). Streamlit adalah antarmuka web; simulasi tetap memakai Flower Message API, `ClientApp`, dan logika putaran yang sama dengan `ServerApp`. Setelah simulasi selesai, pilih putaran dan tahap interaksi untuk menyorot kueri atau balasan pada diagram. Hasil ditampilkan per putaran. Ini bukan Flower SuperGrid Console.
 
 Untuk deploy di [Streamlit Community Cloud](https://share.streamlit.io/), pilih repo ini, branch `main`, dan main file path `streamlit_app.py`. Pilih Python 3.12 di **Advanced settings**. Dependensi diinstal dari `requirements.txt`; tidak diperlukan secrets. Aplikasi mengambil dataset Iris publik dari Hugging Face.
 
