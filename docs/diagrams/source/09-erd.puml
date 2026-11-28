@@ -1,0 +1,59 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #EFF6FF
+title 09 | Entity Relationship Diagram — Model Konseptual
+
+entity "SIMULASI" as ERun {
+  * simulasi_id : ID <<PK konseptual>>
+  --
+  jumlah_putaran : 1..5
+  klien_per_putaran : 1..3
+}
+entity "PUTARAN" as Round {
+  * simulasi_id : ID <<PK, FK>>
+  * nomor : integer <<PK>>
+}
+entity "KLIEN" as Client {
+  * simulasi_id : ID <<PK, FK>>
+  * node_id : integer <<PK>>
+  --
+  partition_id : 0..2
+}
+entity "KUERI_KLIEN" as Query {
+  * simulasi_id : ID <<PK, FK>>
+  * nomor_putaran : integer <<PK, FK>>
+  * node_id : integer <<PK, FK>>
+}
+entity "BALASAN_HISTOGRAM" as Reply {
+  * simulasi_id : ID <<PK, FK>>
+  * nomor_putaran : integer <<PK, FK>>
+  * node_id : integer <<PK, FK>>
+  --
+  row_count : integer
+  sepal_length_bins : 9 frekuensi
+  sepal_width_bins : 9 frekuensi
+}
+entity "AGREGAT_PUTARAN" as Result {
+  * simulasi_id : ID <<PK, FK>>
+  * nomor_putaran : integer <<PK, FK>>
+  --
+  total_rows : integer
+  sepal_length_bins : 9 frekuensi
+  sepal_width_bins : 9 frekuensi
+}
+
+ERun ||--|{ Round : memiliki
+ERun ||--|{ Client : menyiapkan
+Round ||--|{ Query : mengirim
+Client ||--o{ Query : menerima
+Query ||--o| Reply : mendapat
+Round ||--o| Result : menghasilkan
+
+legend bottom
+  Setiap simulasi menyiapkan tepat 3 klien; tiap putaran memilih 1–3 klien.
+  Agregat hanya mencakup balasan berhasil; pada kegagalan, agregat bisa tidak terbentuk.
+  PK/FK adalah pengenal konseptual. Implementasi tidak membuat tabel database.
+endlegend
+@enduml

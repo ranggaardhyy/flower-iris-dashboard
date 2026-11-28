@@ -1,0 +1,18 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam rectangleBackgroundColor #F1F5F9
+skinparam usecaseBackgroundColor #E0F2FE
+title 08a | DFD — Diagram Konteks
+
+rectangle "Pengguna" as User
+usecase "0\nFlower Dashboard\nAnalitik Iris" as System
+rectangle "Hugging Face Hub\nSumber dataset Iris" as Hub
+
+User --> System : Jumlah putaran dan\njumlah klien per putaran
+System --> User : Hasil histogram, log interaksi,\natau pesan kesalahan
+System --> Hub : Permintaan dataset\n(jika diperlukan)
+Hub --> System : Dataset Iris
+@enduml

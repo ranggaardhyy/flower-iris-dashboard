@@ -1,0 +1,38 @@
+@startuml
+!pragma layout smetana
+title 03 — Diagram Mesin Keadaan Satu Eksekusi di Peramban
+
+hide empty description
+state "Menunggu hasil simulasi" as Waiting
+state "Memutar ulang peristiwa" as Replay {
+  state "Ambil peristiwa berikutnya" as Next
+  state "Menampilkan kueri" as Query
+  state "Menampilkan balasan" as Reply
+  state "Menampilkan agregat" as Aggregate
+
+  [*] --> Next
+  Next --> Query : [tipe query]
+  Next --> Reply : [tipe reply]
+  Next --> Aggregate : [tipe aggregate]
+  Query --> Next : animasi kueri selesai
+  Reply --> Next : animasi balasan selesai
+  Aggregate --> Next : jeda selesai
+  Next --> [*] : [peristiwa habis]
+}
+state "Simulasi selesai" as Done
+state "Simulasi gagal" as Error
+
+[*] --> Waiting : formulir dikirim / nonaktifkan kontrol
+Waiting --> Replay : HTTP 200 dan JSON terbaca
+Waiting --> Error : HTTP 400/500 atau\ngalat jaringan/pembacaan JSON
+Replay --> Error : galat saat pemutaran ulang
+Replay --> Done : semua peristiwa selesai diputar
+Done --> [*] : aktifkan kembali kontrol
+Error --> [*] : aktifkan kembali kontrol
+
+Waiting : masuk / reset tampilan dan kirim POST
+Query : tampilkan putaran dan klien terpilih
+Reply : tampilkan balasan satu klien
+Aggregate : perbarui histogram dan jumlah baris
+Error : tampilkan pesan galat
+@enduml

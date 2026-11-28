@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flower Dashboard — Iris</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top"><span><b class="brand">✿</b> Flower Dashboard</span><span class="tag">DEMO LOKAL</span></header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">ANALITIK FEDERATIF / 01</p>
+    <h1>Analitik Iris dengan Flower</h1>
+    <p>Lihat bagaimana satu server menggabungkan histogram dari tiga klien tanpa menerima data mentah.</p>
+  </section>
+  <form id="controls" class="panel controls">
+    <label>Putaran <select id="rounds"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+    <label>Klien dipilih per putaran <select id="clients"><option>1</option><option>2</option><option selected>3</option></select></label>
+    <button type="submit" id="start">▶ Jalankan simulasi</button>
+    <p id="status" role="status">Siap dijalankan</p>
+  </form>
+  <div class="layout">
+    <section class="panel network">
+      <div class="heading"><div><p class="eyebrow">01 / ALUR PESAN</p><h2>Topologi federasi</h2></div><strong id="round">Putaran —</strong></div>
+      <div class="topology">
+        <svg viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none"><path id="link1" d="M300 46 V120 H100 V204"/><path id="link2" d="M300 46 V204"/><path id="link3" d="M300 46 V120 H500 V204"/></g>
+          <g id="packets"></g>
+        </svg>
+        <div class="node server" id="server"><strong>Server</strong><small id="server-state">Menunggu</small></div>
+        <div class="clients">
+          <div class="node" id="node1"><strong>Klien 1</strong><small>Partisi 1</small></div>
+          <div class="node" id="node2"><strong>Klien 2</strong><small>Partisi 2</small></div>
+          <div class="node" id="node3"><strong>Klien 3</strong><small>Partisi 3</small></div>
+        </div>
+      </div>
+      <div class="legend"><span><i></i>Kueri server → klien</span><span><i></i>Histogram klien → server</span></div>
+    </section>
+    <section class="panel activity">
+      <p class="eyebrow">02 / AKTIVITAS</p><h2>Log interaksi</h2>
+      <ol id="events" aria-label="Log interaksi"><li>Belum ada aktivitas.</li></ol>
+    </section>
+  </div>
+  <section class="panel results">
+    <div class="heading"><div><p class="eyebrow">03 / AGREGASI</p><h2>Histogram global</h2></div><strong id="rows">— baris</strong></div>
+    <p id="summary">Hasil agregasi muncul setelah klien mengirim balasan.</p>
+    <div id="charts" class="charts"></div>
+  </section>
+</main>
+<footer>Flower Message API · Pandas · Iris <span>Dashboard lokal, bukan Flower SuperGrid Console</span></footer>
+</body>
+</html>

@@ -1,0 +1,74 @@
+@startuml
+!pragma layout smetana
+title 05 — Diagram Objek Dashboard Flower Lokal: Putaran 1
+skinparam classAttributeIconSize 0
+
+object "grid : LocalGrid" as Grid
+object "Konteks server : Context" as ServerContext {
+  run_id = 1
+  node_id = 0
+  run_config: num-server-rounds = 1, fraction-sample = 1.0
+}
+object "app : ClientApp" as App
+object "Klien 1 : Context" as Client1 {
+  run_id = 1
+  node_id = 1
+  partition-id = 0
+  num-partitions = 3
+}
+object "Klien 2 : Context" as Client2 {
+  run_id = 1
+  node_id = 2
+  partition-id = 1
+  num-partitions = 3
+}
+object "Klien 3 : Context" as Client3 {
+  run_id = 1
+  node_id = 3
+  partition-id = 2
+  num-partitions = 3
+}
+object "Iris : FederatedDataset" as Iris {
+  dataset = scikit-learn/iris
+  split = train
+  seed = 42
+  partisi IID = 3 × 50 baris
+}
+object "Balasan klien 1 : MetricRecord" as Reply1 {
+  row_count = 50
+}
+object "Balasan klien 2 : MetricRecord" as Reply2 {
+  row_count = 50
+}
+object "Balasan klien 3 : MetricRecord" as Reply3 {
+  row_count = 50
+}
+object "Peristiwa agregasi : dict" as Aggregate {
+  type = aggregate
+  round = 1
+  rows = 150
+  histograms: 9 interval per fitur
+}
+
+Grid -- ServerContext : dipakai bersama oleh run_rounds()
+Grid *-- Client1 : clients[1]
+Grid *-- Client2 : clients[2]
+Grid *-- Client3 : clients[3]
+Grid --> App : satu instans untuk ketiga konteks
+App --> Iris : query() memakai satu dataset dari cache
+Client1 .. Iris : partisi 0
+Client2 .. Iris : partisi 1
+Client3 .. Iris : partisi 2
+Client1 -- Reply1 : ringkasan partisi 0
+Client2 -- Reply2 : ringkasan partisi 1
+Client3 -- Reply3 : ringkasan partisi 2
+Reply1 --> Aggregate : 50 baris
+Reply2 --> Aggregate : 50 baris
+Reply3 --> Aggregate : 50 baris
+
+note bottom of Aggregate
+  Jumlah frekuensi untuk tiap fitur
+  (panjang dan lebar sepal) = 150.
+  Hasil hanya untuk putaran ini.
+end note
+@enduml

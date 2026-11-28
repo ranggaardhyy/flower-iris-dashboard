@@ -1,0 +1,61 @@
+@startuml
+title 07 — Diagram Urutan Simulasi Dasbor Flower Lokal
+
+actor "Pengguna" as User
+participant "Peramban\n(app.js)" as Browser
+participant "Penangan HTTP\n(dashboard.py)" as HTTP
+participant "Logika putaran\n(server_app.py)" as Server
+participant "Grid lokal\n(LocalGrid)" as Grid
+participant "Aplikasi klien\n(client_app.py)" as Client
+
+User -> Browser : Kirim pilihan putaran dan klien aktif
+Browser -> Browser : Nonaktifkan kontrol; reset hasil
+Browser -> HTTP : POST /api/run?rounds=…&clients=…
+HTTP -> HTTP : Validasi 1–5 putaran dan 1–3 klien aktif
+alt Parameter tidak valid
+  HTTP --> Browser : HTTP 400 + pesan validasi
+else Parameter valid
+  HTTP -> HTTP : Masuk RUN_LOCK; mulai simulate()
+  HTTP -> Grid : Buat konteks klien 1, 2, dan 3
+  HTTP -> Server : run_rounds(grid, context, on_result)
+  loop Tiap putaran, selama simulasi berjalan
+    Server -> Grid : Minta ID klien yang tersedia
+    Grid --> Server : 1, 2, 3
+    Server -> Server : Pilih klien aktif secara acak
+    Server -> Grid : Kirim pesan QUERY untuk klien terpilih
+    Grid -> Grid : Catat peristiwa kueri
+    loop Tiap klien terpilih, urut menurut ID
+      Grid -> Client : Panggil dengan konteks klien terpilih
+      Client -> Client : Baca partisi Iris IID; hitung histogram lokal
+      Client --> Grid : Balasan query_results
+      Grid -> Grid : Catat peristiwa balasan
+    end
+    Grid --> Server : Kumpulan balasan
+    Server -> Server : Agregasikan histogram dan jumlah baris
+    Server -> HTTP : Panggil on_result untuk mencatat agregat
+  end
+  alt Simulasi berhasil
+    Server --> HTTP : Seluruh putaran selesai
+    HTTP --> Browser : HTTP 200 + JSON (putaran, batas interval, peristiwa)
+  else Simulasi melempar pengecualian
+    HTTP -> HTTP : Hentikan simulasi dan catat galat
+    HTTP --> Browser : HTTP 500 + pesan kegagalan
+  end
+end
+
+alt HTTP 200 dan JSON terbaca
+  loop Tiap peristiwa, sesuai urutan dalam JSON
+    alt Kueri
+      Browser -> Browser : Sorot klien terpilih; animasikan kueri bersama
+    else Balasan
+      Browser -> Browser : Animasikan balasan satu klien
+    else Agregasi
+      Browser -> Browser : Perbarui histogram dan jumlah baris
+    end
+  end
+  Browser -> Browser : Tampilkan status simulasi selesai
+else HTTP 400/500 atau gagal menerima/membaca respons
+  Browser -> Browser : Tampilkan pesan galat tanpa pemutaran ulang
+end
+Browser -> Browser : Aktifkan kembali kontrol
+@enduml

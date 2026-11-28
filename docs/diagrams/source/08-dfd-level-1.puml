@@ -1,0 +1,44 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam rectangleBackgroundColor #F1F5F9
+skinparam usecaseBackgroundColor #E0F2FE
+skinparam databaseBackgroundColor #FEF3C7
+title 08b | DFD — Level 1
+
+rectangle "Pengguna" as User
+rectangle "Hugging Face Hub\nSumber dataset Iris" as Hub
+usecase "1.0\nValidasi konfigurasi" as Validate
+usecase "2.0\nPilih klien dan\nsiapkan kueri" as Query
+usecase "3.0\nHitung histogram lokal" as Client
+usecase "4.0\nGabungkan histogram" as Aggregate
+usecase "5.0\nKirim hasil dan\nvisualisasikan interaksi" as Display
+database "D1 · Cache dataset Iris\n(lokal)" as Cache
+database "D2 · Daftar peristiwa\n(memori per simulasi)" as Events
+
+User --> Validate : Jumlah putaran dan klien
+Validate --> User : Pesan kesalahan input
+Validate --> Query : Konfigurasi valid
+Query --> Client : Kueri dan tujuan klien
+Query --> Events : Peristiwa kueri
+Client --> Hub : Permintaan dataset\n(jika diperlukan)
+Hub --> Client : Dataset Iris
+Client --> Cache : Dataset untuk cache
+Cache --> Client : Dataset untuk partisi IID
+Client --> Aggregate : Frekuensi per interval\ndan jumlah baris
+Client --> Events : Peristiwa balasan\n(ID klien dan jumlah baris)
+Aggregate --> Events : Peristiwa agregasi\n(histogram dan total baris)
+Events --> Display : Kueri, balasan, dan agregasi\nseluruh putaran
+Display --> User : Histogram, log interaksi,\ndan animasi
+Client ..> Display : Informasi kegagalan simulasi
+Aggregate ..> Display : Informasi kegagalan agregasi
+Display ..> User : Pesan kesalahan simulasi
+
+legend bottom
+  Persegi = entitas eksternal | Oval = proses | Silinder = penyimpanan
+  Garis putus-putus = aliran data saat gagal
+  Data mentah dipakai oleh proses 3.0; agregator hanya menerima ringkasan.
+endlegend
+@enduml

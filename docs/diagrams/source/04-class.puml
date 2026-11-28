@@ -1,0 +1,71 @@
+@startuml
+!pragma layout smetana
+title 04 — Diagram Kelas Dashboard Flower Lokal
+skinparam classAttributeIconSize 0
+
+package "pandas_example.dashboard" as Dashboard <<modul>> {
+  class DashboardHandler {
+    +do_GET()
+    +do_POST()
+    +send_json(status, payload)
+    +respond(status, data, media)
+  }
+  class LocalGrid {
+    events : list
+    clients : dict[int, Context]
+    +get_node_ids()
+    +send_and_receive(messages, timeout) : list[Message]
+  }
+  note "Fungsi modul:\nmain() menjalankan server HTTP.\nsimulate(rounds, client_count) membuat LocalGrid\ndan Context server, lalu memanggil run_rounds()." as DashboardFunctions
+}
+
+package "Pustaka standar Python" {
+  class BaseHTTPRequestHandler
+  class ThreadingHTTPServer
+}
+
+package "Flower dan Flower Datasets" {
+  class ClientApp
+  class ServerApp
+  class Context {
+    run_id : int
+    node_id : int
+    node_config : dict
+    state : RecordDict
+    run_config : dict
+  }
+  class Message
+  class RecordDict
+  class MetricRecord
+  class FederatedDataset {
+    +load_partition(partition_id, split)
+  }
+  class IidPartitioner
+}
+
+note "Modul pandas_example.server_app:\n- run_rounds(grid, context, on_result) mengirim kueri\n  dan menjumlahkan histogram melalui aggregate_histograms().\n- main(grid, context) terdaftar pada ServerApp.\n  Dashboard memanggil run_rounds() langsung, bukan ServerApp." as ServerFunctions
+
+note "Modul pandas_example.client_app:\n- query(msg, context) terdaftar pada ClientApp.\n- iris_federation(num_partitions) menyimpan satu\n  FederatedDataset Iris di cache proses." as ClientFunctions
+
+note "Modul pandas_example.histogram:\n- local_histograms(frame) menghitung histogram lokal.\n- aggregate_histograms(reports) menjumlahkan frekuensi.\n- BIN_EDGES dipakai bersama (9 interval)." as HistogramFunctions
+
+DashboardHandler --|> BaseHTTPRequestHandler
+ThreadingHTTPServer ..> DashboardHandler : menggunakan kelas penangan
+DashboardHandler .. DashboardFunctions : memanggil simulate()
+DashboardFunctions .. LocalGrid
+DashboardFunctions .. ServerFunctions : memanggil run_rounds()
+ServerFunctions .. ServerApp : mendaftarkan main()
+ServerFunctions .. LocalGrid : memakai antarmuka grid
+ServerFunctions .. HistogramFunctions : agregasi
+LocalGrid "1" *-- "3" Context : konteks klien
+LocalGrid ..> ClientApp : memanggil satu instans app
+LocalGrid ..> Message : meneruskan di dalam proses
+ClientApp .. ClientFunctions : menjalankan query()
+ClientFunctions .. HistogramFunctions : hitung lokal
+ClientFunctions .. FederatedDataset : memuat partisi
+ClientFunctions .. MetricRecord : membuat laporan
+FederatedDataset --> IidPartitioner : membagi split train
+Context --> RecordDict : menyimpan state
+Message --> RecordDict : membawa konten
+RecordDict --> MetricRecord : memuat query_results pada balasan
+@enduml

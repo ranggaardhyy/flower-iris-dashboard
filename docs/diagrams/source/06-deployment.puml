@@ -1,0 +1,38 @@
+@startuml
+!pragma layout smetana
+title 06 — Diagram Penempatan Dashboard Flower Lokal
+
+node "Komputer pengguna" as Host <<perangkat>> {
+  node "Peramban web" as Browser <<lingkungan eksekusi>> {
+    component "Antarmuka dashboard\nTopologi, log, dan histogram" as UI
+  }
+
+  node "Satu proses Python\npython -m pandas_example.dashboard" as Python <<lingkungan eksekusi>> {
+    component "ThreadingHTTPServer\n127.0.0.1:8000\nDashboardHandler" as HTTP
+    component "Fungsi simulate() dan run_rounds()\nKonteks server dan agregasi histogram" as ServerLogic
+    component "LocalGrid\n3 Context klien (simpul 1–3)" as Grid
+    component "Satu ClientApp\nquery() dan histogram lokal" as ClientLogic
+    component "Flower Datasets\nSatu FederatedDataset Iris dalam cache proses\n3 partisi IID dari split train" as Data
+  }
+
+  artifact "pandas_example/static/\nindex.html, style.css, app.js" as Assets
+}
+
+cloud "Hugging Face Hub" as Hub {
+  artifact "Dataset scikit-learn/iris" as RemoteIris
+}
+
+UI --> HTTP : HTTP loopback\nGET aset / POST /api/run\nRespons JSON berisi peristiwa dan hasil
+HTTP --> Assets : membaca berkas lokal
+HTTP --> ServerLogic : menjalankan simulasi (RUN_LOCK)
+ServerLogic --> Grid : kueri dan balasan Message\ndi dalam proses
+Grid --> ClientLogic : memanggil app(msg, context)\nlangsung, tanpa jaringan
+ClientLogic --> Data : memuat partisi sesuai Context
+Data ..> RemoteIris : HTTPS saat data belum tersedia lokal
+
+note bottom of Python
+  Server dan tiga klien adalah peran logis,
+  bukan proses atau perangkat terpisah.
+  Tidak memakai Ray, SuperLink, atau basis data.
+end note
+@enduml

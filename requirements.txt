@@ -1,0 +1,6 @@
+streamlit>=1.45,<2
+graphviz>=0.20,<1
+flwr==1.45.0
+flwr-datasets==0.6.1
+numpy>=2,<3
+pandas>=2.2,<3

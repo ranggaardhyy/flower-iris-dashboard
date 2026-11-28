@@ -1,0 +1,36 @@
+@startuml
+!pragma layout smetana
+left to right direction
+
+title 01 — Diagram Kasus Penggunaan Dasbor Flower Lokal
+
+actor "Pengguna" as User
+rectangle "Dasbor Flower Lokal" {
+  usecase "Atur jumlah putaran\ndan klien aktif" as Configure
+  usecase "Jalankan simulasi\nkueri histogram Iris" as Run
+  usecase "Amati pemutaran ulang\nalur pesan" as Replay
+  usecase "Lihat histogram agregat\ndan jumlah baris" as Results
+}
+
+User -- Configure
+User -- Run
+User -- Replay
+User -- Results
+
+note right of Configure
+  1–5 putaran; 1–3 klien aktif.
+  Klien dipilih tiap putaran dari
+  tiga klien simulasi lokal.
+end note
+
+note right of Replay
+  Pemutaran ulang otomatis dimulai
+  setelah hasil seluruh putaran diterima,
+  bukan saat simulasi berjalan.
+end note
+
+note right of Results
+  Histogram panjang dan lebar sepal
+  diperbarui pada setiap peristiwa agregasi.
+end note
+@enduml
