@@ -6,7 +6,6 @@
 | --- | --- |
 | Objek studi | `ranggaardhyy/flower-iris-dashboard` |
 | Repositori | <https://github.com/ranggaardhyy/flower-iris-dashboard> |
-| Demo | <https://ranggaardhyy-flower-iris-dashboard-streamlit-app-vlvh7r.streamlit.app/> |
 | Jenis artefak | Perangkat lunak riset (*design science artifact*) |
 | Bidang | Federated analytics, visual analytics, rekayasa perangkat lunak |
 | Tanggal | 7 Desember 2026 |
@@ -602,7 +601,7 @@ Konsekuensi dari pilihan ini:
 - **Kelebihan**: satu perintah, tanpa broker, mudah dipasang di laptop, dan dapat di-deploy ke Streamlit Community Cloud.
 - **Kekurangan**: tidak menguji serialisasi Protobuf, latensi jaringan, kegagalan node, atau isolasi proses. Hasil performa harus dibaca sebagai *in-process baseline*.
 
-Versi publik tersedia di Streamlit Community Cloud (<https://ranggaardhyy-flower-iris-dashboard-streamlit-app-vlvh7r.streamlit.app/>) dan kode sumbernya di GitHub (<https://github.com/ranggaardhyy/flower-iris-dashboard>).
+Versi lokal dijalankan dengan satu perintah seperti pada Lampiran B; kode sumbernya tersedia di GitHub (<https://github.com/ranggaardhyy/flower-iris-dashboard>).
 
 ### 8.5 Batas privasi pada diagram
 
@@ -1006,7 +1005,8 @@ Verifikasi dilakukan pada **7 Desember 2026** dengan membuka halaman jurnal SCIm
 ### B.2 Perintah
 
 ```powershell
-cd quickstart-pandas
+git clone https://github.com/ranggaardhyy/flower-iris-dashboard.git
+cd flower-iris-dashboard
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v

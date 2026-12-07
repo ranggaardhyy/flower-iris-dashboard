@@ -36,4 +36,4 @@ curl.exe -sS -o "docs\diagrams\svg\10-arsitektur.svg" `
   https://kroki.io/graphviz/svg
 ```
 
-Jalankan perintah tersebut dari folder `quickstart-pandas` (bukan dari folder ini), atau sesuaikan path-nya.
+Jalankan perintah tersebut dari root repositori (`flower-iris-dashboard`), atau sesuaikan path-nya.
