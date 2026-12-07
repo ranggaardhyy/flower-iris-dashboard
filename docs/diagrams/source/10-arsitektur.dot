@@ -1,0 +1,70 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", fontname="DejaVu Sans", fontsize=10, nodesep=0.30, ranksep=0.50, compound=true, pad=0.25];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#94A3B8", fillcolor="#FFFFFF", penwidth=1.1, margin="0.16,0.09"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#475569", fontcolor="#334155", penwidth=1.1, arrowsize=0.7];
+
+  user [label="Peneliti / Pengguna", shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#334155"];
+
+  subgraph cluster_presentation {
+    label="1 - Presentasi - Streamlit"; labeljust="l"; fontsize=11; fontcolor="#5B21B6";
+    style="rounded,filled"; fillcolor="#F5F3FF"; color="#7C3AED"; penwidth=1.6; margin=12;
+    ui [label="Flower Dashboard\nhero, formulir, metrik"];
+    prov [label="Topologi & log peristiwa\nkueri -> balasan -> agregat"];
+    vis [label="Histogram Altair\n2 fitur x 9 bin"];
+    { rank=same; ui; prov; vis; }
+  }
+
+  subgraph cluster_orchestration {
+    label="2 - Orkestrasi - ServerApp"; labeljust="l"; fontsize=11; fontcolor="#047857";
+    style="rounded,filled"; fillcolor="#ECFDF5"; color="#059669"; penwidth=1.6; margin=12;
+    srv [label="run_rounds()\nvalidasi + loop putaran"];
+    sel [label="Pemilihan klien\nrandom.sample"];
+    agg [label="aggregate_histograms()\nvalidasi + penjumlahan"];
+    { rank=same; srv; sel; agg; }
+  }
+
+  subgraph cluster_communication {
+    label="3 - Komunikasi - Flower"; labeljust="l"; fontsize=11; fontcolor="#B45309";
+    style="rounded,filled"; fillcolor="#FFFBEB"; color="#D97706"; penwidth=1.6; margin=12;
+    msg [label="Message API\nQUERY / reply_to\ngroup_id + RecordDict"];
+    grid [label="LocalGrid\npengiriman dalam proses"];
+    { rank=same; msg; grid; }
+  }
+
+  subgraph cluster_clients {
+    label="4 - Klien logis - 3 x ClientApp"; labeljust="l"; fontsize=11; fontcolor="#1D4ED8";
+    style="rounded,filled"; fillcolor="#EFF6FF"; color="#2563EB"; penwidth=1.6; margin=12;
+    c1 [label="ClientApp #1\npartition 0"];
+    c2 [label="ClientApp #2\npartition 1"];
+    c3 [label="ClientApp #3\npartition 2"];
+    { rank=same; c1; c2; c3; }
+  }
+
+  subgraph cluster_data {
+    label="5 - Data"; labeljust="l"; fontsize=11; fontcolor="#334155";
+    style="rounded,filled"; fillcolor="#F8FAFC"; color="#475569"; penwidth=1.6; margin=12;
+    part [label="Partisi IID\n3 x 50 baris", shape=cylinder, style="filled", fillcolor="#FFFFFF"];
+    bins [label="BIN_EDGES\n2.0-10.0 cm, 9 bin", shape=cylinder, style="filled", fillcolor="#FFFFFF"];
+    { rank=same; part; bins; }
+  }
+
+  hf [label="Hugging Face Hub\nscikit-learn/iris", shape=cloud, style="filled", fillcolor="#FFFFFF", color="#64748B"];
+
+  user -> ui [label="HTTPS"];
+  ui -> srv [label="simulate(rounds, clients)"];
+  srv -> sel [label="fraction-sample"];
+  sel -> msg [label="Message QUERY"];
+  msg -> grid;
+  grid -> c1 [label="app(msg, context)"];
+  grid -> c2;
+  grid -> c3;
+  c1 -> part;
+  c2 -> part;
+  c3 -> part;
+  c1 -> bins;
+  c2 -> bins;
+  c3 -> bins;
+  part -> hf [label="unduh saat cache kosong", style=dashed];
+  srv -> agg [label="(rows, histograms)", style=dashed, dir=both];
+  srv -> ui [label="events + hasil per putaran", style=dashed, constraint=false];
+}

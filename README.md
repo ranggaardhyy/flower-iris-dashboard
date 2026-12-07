@@ -52,9 +52,13 @@ flwr run . --run-config 'num-server-rounds=5 fraction-sample=0.5' --stream
 
 `fraction-sample` adalah bagian klien yang dipilih secara acak tiap putaran (`0 < fraction-sample <= 1`), dibulatkan ke bawah dengan minimum satu. Jika hanya sebagian klien menjawab, histogram mencakup partisi yang berhasil menjawab saja.
 
+## Proposal penelitian
+
+[Dokumen proposal](docs/proposal/proposal.md) memuat 10 bagian—latar belakang, research gap, novelty, kerangka matematis, arsitektur, literature review dan meta analysis, serta metrik evaluasi—dengan 30 referensi jurnal Scopus Q1 terverifikasi (2023–2026). Lampiran A mencantumkan ISSN, SJR 2025, dan kuartil setiap jurnal.
+
 ## Diagram sistem
 
-Lihat [indeks diagram Flower Dashboard](docs/diagrams/README.md) untuk diagram UML, DFD, dan ERD dalam format SVG, beserta sumber PlantUML.
+Lihat [indeks diagram Flower Dashboard](docs/diagrams/README.md) untuk 10 diagram (UML, DFD, ERD, dan arsitektur) dalam format SVG, beserta sumber PlantUML/Graphviz.
 
 ## Uji lokal
 
