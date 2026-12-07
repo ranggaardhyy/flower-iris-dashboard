@@ -957,7 +957,7 @@ Kategori Hake: rendah (\(g<0{,}3\)), sedang (\(0{,}3\le g<0{,}7\)), tinggi (\(g\
 
 ## Lampiran A. Verifikasi Kuartil Scopus Q1
 
-Verifikasi dilakukan pada **7 Desember 2026** dengan membuka halaman jurnal SCImago dan membaca metadata halaman yang mencantumkan `SJR 2025: <nilai>, best quartile Q1`. Nilai SJR dan kuartil dapat berubah setiap tahun; pembaca disarankan memverifikasi ulang menggunakan ISSN di bawah ini.
+Verifikasi dilakukan pada **7 Desember 2026** dengan membuka halaman jurnal SCImago dan membaca label `SJR 2025` serta `best quartile` pada halaman jurnal. Nilai SJR dan kuartil dapat berubah setiap tahun; pembaca disarankan memverifikasi ulang menggunakan ISSN di bawah ini.
 
 **Tabel A.1 Jurnal, ISSN, SJR 2025, dan kuartil terbaik**
 
@@ -1042,9 +1042,7 @@ Diagram lain menggunakan PlantUML dan dapat dirender dengan PlantUML atau Kroki.
 
 ### B.5 Catatan reproduksibilitas
 
-- Partisi data deterministik (`seed=42`).
-- Pemilihan klien pada `run_rounds` belum di-seed; untuk reproduksi penuh, gunakan `m=N` atau tambahkan seed eksplisit.
-- Angka latensi dan payload bergantung pada perangkat dan cache; laporkan sebagai *baseline*, bukan benchmark universal.
+Partisi data deterministik (`seed=42`). Pemilihan klien pada `run_rounds` belum di-seed; untuk reproduksi penuh, gunakan `m=N` atau tambahkan seed eksplisit. Angka latensi dan payload bergantung pada perangkat dan cache; laporkan sebagai *baseline*, bukan benchmark universal.
 
 ## Referensi
 

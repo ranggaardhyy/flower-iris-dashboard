@@ -54,7 +54,7 @@ flwr run . --run-config 'num-server-rounds=5 fraction-sample=0.5' --stream
 
 ## Proposal penelitian
 
-[Dokumen proposal](docs/proposal/proposal.md) memuat 10 bagian—latar belakang, research gap, novelty, kerangka matematis, arsitektur, literature review dan meta analysis, serta metrik evaluasi—dengan 30 referensi jurnal Scopus Q1 terverifikasi (2023–2026). Lampiran A mencantumkan ISSN, SJR 2025, dan kuartil setiap jurnal.
+[Dokumen proposal](docs/proposal/Proposal-Flower-Dashboard.docx) tersedia dalam format Word (.docx) dan [PDF](docs/proposal/Proposal-Flower-Dashboard.pdf); sumber Markdown ada di [proposal.md](docs/proposal/proposal.md). Proposal memuat 10 bagian—latar belakang, research gap, novelty, kerangka matematis, arsitektur, literature review dan meta analysis, serta metrik evaluasi—dengan 30 referensi jurnal Scopus Q1 terverifikasi (2023–2026). Lampiran A mencantumkan ISSN, SJR 2025, dan kuartil setiap jurnal.
 
 ## Diagram sistem
 
