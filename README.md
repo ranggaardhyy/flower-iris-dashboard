@@ -7,7 +7,7 @@ Contoh analitik federatif yang diadaptasi dari [Flower Hub](https://flower.ai/ap
 Dashboard lokal menampilkan **1 server dan 3 klien**, animasi kueri/balasan, log interaksi, dan histogram hasil agregasi. Ini adalah UI demo yang memanggil `ClientApp` dan `ServerApp` Flower secara in-process; ia tidak mengklaim sebagai Flower SuperGrid Console. Dashboard diperlukan karena Flower open-source lokal tidak menyediakan UI topologi browser bawaan, sedangkan Flower SuperGrid Console adalah layanan hosted untuk federation di SuperGrid.
 
 ```powershell
-cd quickstart-pandas
+cd flower-iris-dashboard  # sesuaikan dengan nama folder hasil clone
 .\.venv\Scripts\python.exe -m pandas_example.dashboard
 ```
 
@@ -31,14 +31,14 @@ Untuk deploy di [Streamlit Community Cloud](https://share.streamlit.io/), pilih 
 Jika `.venv` belum tersedia, buat dengan Python 3.12. Dari PowerShell:
 
 ```powershell
-cd quickstart-pandas
+cd flower-iris-dashboard  # sesuaikan dengan nama folder hasil clone
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e '.[simulation]'
 $env:PATH = "$PWD\.venv\Scripts;$env:PATH"
 flwr run . --stream
 ```
 
-Jika `.venv` sudah disiapkan, cukup jalankan dua baris terakhir dari folder `quickstart-pandas`. Folder `Scripts` harus ada di PATH terminal karena Flower menjalankan `flower-superlink` sebagai proses terpisah. Pengunduhan awal dataset memerlukan internet. Mode simulasi memakai Ray; jika Ray bermasalah di Windows, gunakan WSL2: jalankan `python3 -m venv .venv-wsl`, `source .venv-wsl/bin/activate`, `python -m pip install -e '.[simulation]'`, lalu `flwr run . --stream` dari folder proyek.
+Jika `.venv` sudah disiapkan, cukup jalankan dua baris terakhir dari folder proyek. Folder `Scripts` harus ada di PATH terminal karena Flower menjalankan `flower-superlink` sebagai proses terpisah. Pengunduhan awal dataset memerlukan internet. Mode simulasi memakai Ray; jika Ray bermasalah di Windows, gunakan WSL2: jalankan `python3 -m venv .venv-wsl`, `source .venv-wsl/bin/activate`, `python -m pip install -e '.[simulation]'`, lalu `flwr run . --stream` dari folder proyek.
 
 Saat diuji di Windows, SuperLink lokal gagal dengan kesalahan database `no such table: fab`. Dashboard lokal tidak memakai SuperLink, jadi tetap dapat digunakan. Untuk mencoba runtime Flower penuh, gunakan WSL2.
 
